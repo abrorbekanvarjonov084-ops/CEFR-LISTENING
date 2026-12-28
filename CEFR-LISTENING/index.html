@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="CEFR Listening Practice - English listening audio player">
+
+    <title>CEFR Listening Player</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🎧</span>
+                <span>CEFR LISTENING</span>
+            </div>
+
+            <div class="header-subtitle">
+                English Listening Practice
+            </div>
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <noscript>
+                <div class="instructions-section" role="alert">
+                    JavaScript is disabled. Enable JavaScript in your browser to use the listening player.
+                </div>
+            </noscript>
+
+            <section class="listening-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">PRACTICE MODE</span>
+                        <h1>Listening Player</h1>
+                        <p>Prepare your listening test</p>
+                    </div>
+
+                    <div class="status-indicator" id="statusIndicator">
+                        READY
+                    </div>
+                </div>
+
+
+                <!-- PART SELECTION -->
+                <div class="part-selection">
+
+                    <label for="partSelect">
+                        Listening Part
+                    </label>
+
+                    <select id="partSelect">
+                        <option value="1">Part 1</option>
+                        <option value="2">Part 2</option>
+                        <option value="3">Part 3</option>
+                        <option value="4" selected>Part 4</option>
+                    </select>
+
+                </div>
+
+
+                <!-- LISTENING TEXT -->
+                <div class="text-section">
+
+                    <div class="text-heading">
+                        <label for="listeningText">
+                            Listening Script
+                        </label>
+
+                        <span class="text-hint">
+                            Enter your English listening text
+                        </span>
+                    </div>
+
+                    <textarea
+                        id="listeningText"
+                        placeholder="Enter your listening script here...
+
+Example:
+
+Hello everyone, welcome to today's programme.
+
+[PAUSE: 5]
+
+Today we are going to talk about education.
+
+[PAUSE: 3]
+
+First, let's look at the main topic.
+
+[REPEAT]
+
+Now, let's continue with the next section."
+                        spellcheck="false"
+                    ></textarea>
+
+                    <div class="text-footer">
+                        <span id="wordCount">0 words</span>
+                        <span id="characterCount">0 characters</span>
+                    </div>
+
+                </div>
+
+
+                <!-- PLAYBACK SETTINGS -->
+                <div class="settings-section">
+
+                    <h2>Playback Settings</h2>
+
+                    <div class="settings-grid">
+
+                        <!-- REPETITION -->
+                        <div class="setting-item">
+
+                            <label for="repeatCount">
+                                Reading repetitions
+                            </label>
+
+                            <select id="repeatCount">
+                                <option value="1">1 time</option>
+                                <option value="2" selected>2 times</option>
+                            </select>
+
+                        </div>
+
+
+                        <!-- SPEECH SPEED -->
+                        <div class="setting-item">
+
+                            <label for="speechSpeed">
+                                Speaking speed
+                            </label>
+
+                            <select id="speechSpeed">
+                                <option value="0.8">Slow</option>
+                                <option value="0.9" selected>Normal - Slow</option>
+                                <option value="1">Normal</option>
+                                <option value="1.1">Normal - Fast</option>
+                                <option value="1.2">Fast</option>
+                            </select>
+
+                        </div>
+
+
+                        <!-- PAUSE BETWEEN REPETITIONS -->
+                        <div class="setting-item">
+
+                            <label for="repeatPause">
+                                Pause between repetitions
+                            </label>
+
+                            <select id="repeatPause">
+                                <option value="3">3 seconds</option>
+                                <option value="5" selected>5 seconds</option>
+                                <option value="7">7 seconds</option>
+                                <option value="10">10 seconds</option>
+                            </select>
+
+                        </div>
+
+
+                        <!-- VOICE -->
+                        <div class="setting-item">
+
+                            <label for="voiceSelect">
+                                English voice
+                            </label>
+
+                            <select id="voiceSelect">
+                                <option value="default">
+                                    Automatic English voice
+                                </option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PLAYBACK CONTROLS -->
+                <div class="player-section">
+
+                    <div class="player-heading">
+                        <h2>Audio Player</h2>
+
+                        <span id="playbackStatus">
+                            Waiting to start
+                        </span>
+                    </div>
+
+
+                    <!-- AUDIO VISUALIZER -->
+                    <div class="audio-visualizer" id="audioVisualizer">
+
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+
+                    </div>
+
+
+                    <!-- PLAYER BUTTONS -->
+                    <div class="player-controls">
+
+                        <button
+                            type="button"
+                            id="playButton"
+                            class="play-button"
+                        >
+                            ▶ PLAY LISTENING
+                        </button>
+
+                        <button
+                            type="button"
+                            id="pauseButton"
+                            class="pause-button"
+                            disabled
+                        >
+                            ⏸ PAUSE
+                        </button>
+
+                        <button
+                            type="button"
+                            id="stopButton"
+                            class="stop-button"
+                            disabled
+                        >
+                            ■ STOP
+                        </button>
+
+                    </div>
+
+
+                    <!-- PROGRESS -->
+                    <div class="progress-section">
+
+                        <div class="progress-info">
+
+                            <span id="currentStatus">
+                                Ready
+                            </span>
+
+                            <span id="repeatStatus">
+                                Repetition: 0/2
+                            </span>
+
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div
+                                class="progress-bar"
+                                id="progressBar"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CEFR LISTENING INSTRUCTIONS -->
+                <div class="instructions-section">
+
+                    <h3>Listening Instructions</h3>
+
+                    <ul>
+                        <li>Enter the complete English listening script.</li>
+
+                        <li>
+                            Use [PAUSE: 5] to create a five-second silence.
+                        </li>
+
+                        <li>
+                            Use [REPEAT] to repeat the previous section.
+                        </li>
+
+                        <li>
+                            Select the number of repetitions.
+                        </li>
+
+                        <li>
+                            Press PLAY to start listening.
+                        </li>
+                    </ul>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                CEFR Listening Player
+            </p>
+
+            <span>
+                English Listening Practice
+            </span>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="scripts.js" onerror="document.getElementById('playbackStatus').textContent = 'Could not load scripts.js. Check that the file is uploaded to GitHub.'; document.getElementById('statusIndicator').textContent = 'LOAD ERROR';"></script>
+
+</body>
+</html>
